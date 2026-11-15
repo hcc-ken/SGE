@@ -82,19 +82,7 @@ export class MaterialsPage implements OnInit {
         
     }
 
-    protected loadMore(event: InfiniteScrollCustomEvent) {
-        console.log('Cargando siguientes ...');
-        setTimeout(() =>{
-            if (this.allMaterials.length > 50) {
-                event.target.complete();
-                this.infiniteScroll.disabled = true;
-                return;
-            }
-            const nuevoArr = Array(20);
-            this.allMaterials.push( ...nuevoArr);
-            event.target.complete();
-        }, 1000 );
-    }
+
 }
 
 

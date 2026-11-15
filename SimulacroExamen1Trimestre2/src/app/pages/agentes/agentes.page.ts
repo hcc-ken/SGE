@@ -6,7 +6,7 @@ import {
   IonAvatar, IonButton, IonButtons, IonCard,
   IonContent, IonFooter,
   IonHeader, IonIcon,
-  IonItem, IonItemOption, IonItemOptions,
+  IonItem, IonItemOption, IonItemOptions, IonItemSliding,
   IonLabel,
   IonList,
   IonModal,
@@ -18,16 +18,18 @@ import type {DataAgents} from "../../models/valorant.models";
 import {AgentsService} from "../../services/agents.service";
 import {addIcons} from "ionicons";
 import {home, planet} from "ionicons/icons";
+import {ToastService} from "../../services/toast-service";
 
 @Component({
   selector: 'app-agentes',
   templateUrl: './agentes.page.html',
   styleUrls: ['./agentes.page.scss'],
-  imports: [IonContent, IonHeader, IonTitle, IonToolbar, CommonModule, FormsModule, IonAvatar, IonItem, IonList, IonLabel, IonModal, IonCard, IonFooter, IonButtons, IonButton, IonItemOptions, IonItemOption, IonIcon],
+  imports: [IonContent, IonHeader, IonTitle, IonToolbar, CommonModule, FormsModule, IonAvatar, IonItem, IonList, IonLabel, IonModal, IonCard, IonFooter, IonButtons, IonButton, IonItemOptions, IonItemOption, IonIcon, IonItemSliding],
   schemas: [CUSTOM_ELEMENTS_SCHEMA]
 })
 export class AgentesPage implements OnInit {
   private readonly agentsService: AgentsService = inject(AgentsService);
+  private readonly toastService: ToastService = inject(ToastService);
   dataAgentMaterials= signal<DataAgents[]>([]);
   constructor() {
     addIcons({home, planet})
@@ -51,7 +53,6 @@ export class AgentesPage implements OnInit {
   }
 
   protected onWillDismiss($event: any) {
-
   }
 
 }

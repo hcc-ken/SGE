@@ -1,0 +1,7 @@
+{
+  "name": "SimulacroExamen1Trimestre1",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}
