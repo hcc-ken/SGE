@@ -1,0 +1,13 @@
+<ion-content>
+  @for (material of dataDragonBallMaterials(); track material.id;) {
+      <ion-item>
+        <ion-avatar slot="end">
+          <img [src]="material.image" alt="...">
+        </ion-avatar>
+        <ion-label>
+          <h2 class="ion-text-capitalize">{{ material.name }}</h2>
+          <p>{{ material.description }}</p>
+        </ion-label>
+      </ion-item>
+  }
+</ion-content>
