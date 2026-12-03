@@ -1,0 +1,25 @@
+<app-header/>
+
+<ion-content class="ion-padding">
+  <ion-refresher slot="fixed" (ionRefresh)="loadSeasons()">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+  @if (isLoading()) {
+    <ion-list>
+      <ion-item>
+        <ion-label color="primary"><ion-skeleton-text [animated]="true"></ion-skeleton-text>
+          {{season.season_title}}
+        </ion-label>
+      </ion-item>
+    </ion-list>
+  } @else {
+    @for (season of seasons(); track season.season_id) {
+      <ion-list>
+        <ion-item>
+          <ion-label color="primary"><ion-skeleton-text [animated]="true"></ion-skeleton-text>
+            {{season.season_title}}
+          </ion-label>
+        </ion-item>
+      </ion-list>
+  }
+</ion-content>
