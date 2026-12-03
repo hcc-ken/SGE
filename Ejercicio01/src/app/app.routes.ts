@@ -8,10 +8,10 @@ export const routes: Routes = [
   },
   {
     path: 'inicio',
-    loadComponent: () => import('./pages/inicio/inicio.page').then( m => m.InicioPage)
+    loadComponent: () => import('./pages/inicio/inicio.page').then(m => m.InicioPage)
   },
   {
     path: 'plus',
-    loadComponent: () => import('./pages/plus/plus.page').then( m => m.PlusPage)
+    loadComponent: () => import('./pages/plus/plus.page').then(m => m.PlusPage)
   },
 ];
